@@ -29,6 +29,9 @@ function checkLine(text: string): { chars: number; bytes: number } {
   if (text.trim() === "") {
     abort("the line is blank");
   }
+  if (text !== text.trim()) {
+    abort("the line must not start or end with white space");
+  }
   if (text.includes("\n") || text.includes("\r")) {
     abort("the line must be a single line");
   }
